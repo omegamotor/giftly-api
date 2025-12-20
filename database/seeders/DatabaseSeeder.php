@@ -17,9 +17,25 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // User::factory()->create([
+        //     'name' => 'Test User',
+        //     'email' => 'test@example.com',
+        // ]);
+
+        if (app()->environment('local')) {
+            $this->call([
+                // Dev
+                GiftSeeder::class
+            ]);
+        }else if (app()->environment('production')){
+            $this->call([
+                // Prod
+            ]);
+        }
+
+        $this->call([
+            // Dev or Prod
+            UserSeeder::class
         ]);
     }
 }
